@@ -1,0 +1,34 @@
+# MCP Server
+mcp[cli]<2
+fastapi
+uvicorn
+pydantic
+pydantic-settings
+python-dotenv
+
+# Web / HTTP
+httpx
+requests
+
+# Data / Finance
+pandas
+numpy
+yfinance
+finnhub-python
+openpyxl
+tabulate
+
+# Document processing
+python-docx
+pdfplumber
+lxml
+beautifulsoup4
+
+# GCP (replaces boto3 + neo4j)
+google-cloud-bigquery
+google-cloud-dataplex
+google-auth
+google-auth-httplib2
+
+# Utilities
+wsproto
