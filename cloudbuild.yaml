@@ -1,10 +1,7 @@
 steps:
-  # Build the container image from WA_gcp_backend root so client_monitor is in context
   - name: 'gcr.io/cloud-builders/docker'
     args:
       - build
-      - -f
-      - rebalance_mcp_support/Dockerfile
       - -t
       - gcr.io/$PROJECT_ID/rebalance-mcp:$COMMIT_SHA
       - .
@@ -19,13 +16,13 @@ steps:
       - deploy
       - rebalance-mcp
       - --image=gcr.io/$PROJECT_ID/rebalance-mcp:$COMMIT_SHA
-      - --region=us-central1
+      - --region=us-west1
       - --platform=managed
       - --allow-unauthenticated
       - --port=8004
       - --memory=1Gi
       - --cpu=1
-      - --set-env-vars=GCP_PROJECT_ID=$PROJECT_ID,GCP_LOCATION=us-central1,BQ_DATASET=wealth_advisor,CONTEXT_SET_ID=wealth-advisor-cs
+      - --set-env-vars=GCP_PROJECT_ID=$PROJECT_ID,GCP_LOCATION=us-west1,BQ_DATASET=wealth_advisor,CONTEXT_SET_ID=wealth-advisor-cs
 
 images:
   - gcr.io/$PROJECT_ID/rebalance-mcp:$COMMIT_SHA
