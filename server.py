@@ -1176,8 +1176,8 @@ async def assess_rebalance_need(client_id: str) -> dict:
 
         review_band = [f"{a['category']} drift {a['drift']}%" for a in ac_drift if review_thresh <= abs(a["drift"]) < rt]
         if review_band:
-            score += 0.30
-            signals.append({"name": "IPS asset-class review band", "score": 0.30, "detail": ", ".join(review_band)})
+            score += 0.50
+            signals.append({"name": "IPS asset-class review band", "score": 0.50, "detail": ", ".join(review_band)})
 
         fund_breach = [f"{f['fund_id']} drift {f['drift']}%" for f in fund_drift_list if abs(f["drift"]) >= fr]
         if fund_breach:
