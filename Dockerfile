@@ -11,10 +11,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Copy the whole WA_gcp_backend so cs_tool is importable via sys.path
-# (server.py does: sys.path.insert(0, parent_dir) at runtime)
 COPY . /app/rebalance_mcp_support
-COPY ../client_monitor /app/client_monitor
 
 WORKDIR /app/rebalance_mcp_support
 
